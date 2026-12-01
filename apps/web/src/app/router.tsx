@@ -23,7 +23,11 @@ const SystemStatusPage = lazy(() => import('@/features/system/system-status-page
 const NotFoundPage = lazy(() => import('@/features/system/not-found-page').then((m) => ({ default: m.NotFoundPage })))
 const RecorderPage = lazy(() => import('@/features/recorder/recorder-page').then((m) => ({ default: m.RecorderPage })))
 const TranscriptsPage = lazy(() => import('@/features/transcripts/transcripts-page').then((m) => ({ default: m.TranscriptsPage })))
-const PlannedPage = lazy(() => import('@/features/system/planned-page').then((m) => ({ default: m.PlannedPage })))
+const CalendarPage = lazy(() => import('@/features/calendar/calendar-page').then((m) => ({ default: m.CalendarPage })))
+const VerificationPage = lazy(() => import('@/features/verification/verification-page').then((m) => ({ default: m.VerificationPage })))
+const AssistantPage = lazy(() => import('@/features/assistant/assistant-page').then((m) => ({ default: m.AssistantPage })))
+const TeamManagementPage = lazy(() => import('@/features/admin/team-management-page').then((m) => ({ default: m.TeamManagementPage })))
+const ReportsPage = lazy(() => import('@/features/admin/reports-page').then((m) => ({ default: m.ReportsPage })))
 
 function Lazy({ children }: { children: ReactNode }) {
   return <Suspense fallback={<LoadingRows rows={5} />}>{children}</Suspense>
@@ -71,99 +75,25 @@ export const router = createRouter([
 
       { path: 'recorder', element: <Lazy><RecorderPage /></Lazy> },
       { path: 'transcripts', element: <Lazy><TranscriptsPage /></Lazy> },
-      {
-        path: 'calendar',
-        element: (
-          <Lazy>
-            <PlannedPage
-              title="Calendar"
-              milestone="Milestone 7"
-              description="Meeting and deadline synchronisation, beginning with ICS export."
-              capabilities={[
-                'ICS export, which works on every device without any account connection',
-                'Google Calendar synchronisation with credentials held on the server',
-                'Duplicate-safe event creation through an outbox with idempotency keys',
-                'Reminders for verified action items only',
-              ]}
-            />
-          </Lazy>
-        ),
-      },
+      { path: 'calendar', element: <Lazy><CalendarPage /></Lazy> },
       {
         path: 'verification',
         element: (
           <RequireRole roles={['super_admin', 'coordinator']}>
-          <Lazy>
-            <PlannedPage
-              title="Verification Centre"
-              milestone="Milestone 5"
-              description="Human review of AI-extracted decisions, action items and deadlines before they become official."
-              capabilities={[
-                'Side-by-side display of the extracted item and its source passage in the transcript',
-                'Approve, edit, reject, or request re-analysis',
-                'Items with no stated owner or deadline shown as unstated, never guessed',
-                'Database-level enforcement: an unapproved extraction cannot become a task or calendar event',
-              ]}
-            />
-          </Lazy>
+            <Lazy><VerificationPage /></Lazy>
           </RequireRole>
         ),
       },
-      {
-        path: 'assistant',
-        element: (
-          <Lazy>
-            <PlannedPage
-              title="Academic Assistant"
-              milestone="Milestone 8"
-              description="Questions answered from past meetings and authorised documents."
-              capabilities={[
-                'Search across meeting transcripts and decisions',
-                'Generated meeting minutes and daily summaries',
-                'Answers cite the meeting and passage they came from',
-                'Retrieval restricted to meetings the asking user is entitled to read',
-              ]}
-            />
-          </Lazy>
-        ),
-      },
+      { path: 'assistant', element: <Lazy><AssistantPage /></Lazy> },
       {
         path: 'admin/users',
         element: (
           <RequireRole roles={['super_admin']}>
-          <Lazy>
-            <PlannedPage
-              title="Team Management"
-              milestone="Milestone 2"
-              description="Account creation and role assignment, available to the Super Admin."
-              capabilities={[
-                'Create team member accounts and assign roles',
-                'Deactivate accounts without deleting their contribution history',
-                'Audit log of every role change',
-              ]}
-            />
-          </Lazy>
+            <Lazy><TeamManagementPage /></Lazy>
           </RequireRole>
         ),
       },
-      {
-        path: 'admin/reports',
-        element: (
-          <Lazy>
-            <PlannedPage
-              title="Reports"
-              milestone="Milestone 6"
-              description="Team workload, task completion and meeting activity reporting."
-              capabilities={[
-                'Workload distribution across the team',
-                'Task completion and overdue trends',
-                'Daily work submission compliance',
-                'Export for inclusion in academic reporting',
-              ]}
-            />
-          </Lazy>
-        ),
-      },
+      { path: 'admin/reports', element: <Lazy><ReportsPage /></Lazy> },
       {
         path: 'admin/system',
         element: (
