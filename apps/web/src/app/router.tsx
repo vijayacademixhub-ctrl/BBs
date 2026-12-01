@@ -21,6 +21,8 @@ const NotificationsPage = lazy(() => import('@/features/notifications/notificati
 const SettingsPage = lazy(() => import('@/features/settings/settings-page').then((m) => ({ default: m.SettingsPage })))
 const SystemStatusPage = lazy(() => import('@/features/system/system-status-page').then((m) => ({ default: m.SystemStatusPage })))
 const NotFoundPage = lazy(() => import('@/features/system/not-found-page').then((m) => ({ default: m.NotFoundPage })))
+const RecorderPage = lazy(() => import('@/features/recorder/recorder-page').then((m) => ({ default: m.RecorderPage })))
+const TranscriptsPage = lazy(() => import('@/features/transcripts/transcripts-page').then((m) => ({ default: m.TranscriptsPage })))
 const PlannedPage = lazy(() => import('@/features/system/planned-page').then((m) => ({ default: m.PlannedPage })))
 
 function Lazy({ children }: { children: ReactNode }) {
@@ -67,43 +69,8 @@ export const router = createRouter([
       { path: 'tasks', element: <Lazy><TasksPage /></Lazy> },
       { path: 'daily-work', element: <Lazy><DailyWorkPage /></Lazy> },
 
-      {
-        path: 'recorder',
-        element: (
-          <Lazy>
-            <PlannedPage
-              title="Meeting Recorder"
-              milestone="Milestone 3"
-              description="Browser microphone recording with an explicit consent step before any permission request."
-              capabilities={[
-                'Participant consent confirmation shown before the microphone is requested',
-                'Start, pause, resume and stop, with a visible recording indicator throughout',
-                'Honest permission handling — recording is never reported as active unless it is',
-                'Chunked, resumable upload so a long meeting does not fail at the final step',
-                'Clear guidance for iOS, where Safari stops recording when the screen locks',
-              ]}
-            />
-          </Lazy>
-        ),
-      },
-      {
-        path: 'transcripts',
-        element: (
-          <Lazy>
-            <PlannedPage
-              title="Transcripts"
-              milestone="Milestone 4"
-              description="Automatic speech transcription for English, Kannada and Hindi, including mixed-language discussion."
-              capabilities={[
-                'Timestamped transcript segments linked to the source audio',
-                'Transcription model configurable so accuracy can be benchmarked before it is fixed',
-                'Transcript editing and export',
-                'Job status reported honestly, including when the processing service is offline',
-              ]}
-            />
-          </Lazy>
-        ),
-      },
+      { path: 'recorder', element: <Lazy><RecorderPage /></Lazy> },
+      { path: 'transcripts', element: <Lazy><TranscriptsPage /></Lazy> },
       {
         path: 'calendar',
         element: (

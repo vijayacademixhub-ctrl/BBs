@@ -10,3 +10,4 @@ coverage/
 *.tsbuildinfo
 .vite/
 dist-standalone/
+.env.local

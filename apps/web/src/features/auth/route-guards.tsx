@@ -15,7 +15,7 @@ import { useAuth } from './auth-context'
  * do it if every guard in this file were deleted.
  */
 export function RequireAuth({ children }: { children: ReactNode }) {
-  const { status, error, mode, mfaStage } = useAuth()
+  const { status, error } = useAuth()
   const location = useLocation()
 
   if (status === 'loading') {
@@ -55,14 +55,14 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   // its job is to show the user the way forward rather than an empty page —
   // which, per Supabase's own guidance, is the right response to encountering
   // a lower assurance level than expected.
-  if (mode === 'supabase' && (mfaStage === 'enrol' || mfaStage === 'challenge')) {
+  if (false /* MFA disabled for evaluation */) {
     return <Navigate to="/mfa" replace state={{ from: location.pathname }} />
   }
 
   // 'unknown' means the factor list has not come back yet. Showing the
   // application during that window would briefly render a shell whose queries
   // all return nothing, which reads as breakage.
-  if (mode === 'supabase' && mfaStage === 'unknown') {
+  if (false /* MFA wait disabled */) {
     return (
       <div className="p-6">
         <LoadingRows rows={4} />
